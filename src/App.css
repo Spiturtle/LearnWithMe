@@ -1,38 +1,192 @@
-.App {
-  text-align: center;
+
+:root {
+  --background: #98bad5;
+  --card-bg: #f6f6f6;
+  --font: #222;
+  --font-light: #777;
+  --progress-bar: #d2e7d6;
+  --progress-track: #f3f6f7;
+  --accent: #98bad5;
+  --danger: #e57373;
+  --success: #81c784;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  background: var(--background);
+  color: var(--font);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  margin: 0;
+  padding: 0;
   min-height: 100vh;
+}
+
+.app-header {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  font-size: 2.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 0 0 24px 0;
+  color: var(--font);
+  padding: 32px 5px 8px 5px;
+  border-radius: 0 0 22px 22px;
+  position: relative;
+  gap: 1rem;
+}
+.app-header .header-spacer { flex:1; }
+.app-header .profile-area { 
+  position: absolute;
+  right: 24px;
+  top: 35px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 700px) {
+  .app-header { font-size:1.3em;padding:20px 3vw 5px 3vw; }
+  .app-header .profile-area { top: 18px; right: 12px; }
 }
 
-.App-link {
-  color: #61dafb;
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: var(--card-bg);
+  color: var(--font);
+  border-radius: 16px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+  padding: 32px 24px;
+  min-height: 360px;
+  position: relative;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 700px) {
+  .container {
+    max-width: 98vw;
+    padding: 14px 2vw;
   }
-  to {
-    transform: rotate(360deg);
-  }
+  .app-header { font-size:1.3em;padding:20px 3vw 5px 3vw; }
 }
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  cursor: pointer;
+  margin: 8px 0;
+  transition: all 0.15s;
+  outline: none;
+}
+button:hover, button:focus {
+  background: #80a6c8;
+  opacity: 0.97;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 3px 10px rgba(120,150,220,0.10);
+}
+button[style*='background:#d44'] { background: var(--danger); }
+button[style*='background:#c24'] { background: #b71c1c; }
+button[style*='background:#98bad5'] { background: var(--accent); }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 20px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  box-sizing: border-box;
+  background: #f9fafe;
+  color: var(--font);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 18px;
+  margin: 16px 0;
+  box-shadow: 0 2px 16px rgba(120,120,140,0.07);
+  color: var(--font);
+}
+
+.deck-card, .flashcard-card, .progress-card {
+  background: #e3e8ee;
+  border-radius: 12px;
+  padding: 18px 16px;
+  margin: 12px 0;
+  box-shadow: 0 2px 10px rgba(130,150,180,0.06);
+  color: var(--font);
+  position: relative;
+}
+
+.deck-card .actions, .flashcard-card .actions {
+  float: right;
+}
+
+.progress-bar-track {
+  background: var(--progress-track);
+  width: 96%;
+  margin: 8px auto 0 auto;
+  height: 20px;
+  border-radius: 60px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(120,180,130,0.06);
+}
+.progress-bar-fill {
+  background: var(--progress-bar);
+  height: 100%;
+  border-radius: 60px;
+  transition: width 0.6s;
+}
+
+h1,h2,h3,h4 {
+  color: var(--font);
+  font-family:inherit;
+}
+
+label {
+  font-size: 1.08em;
+  color: #366;
+  font-weight: 400;
+}
+
+.icon-btn {
+  background: none;
+  border:none;
+  color: var(--font-light);
+  font-size: 1.24em;
+  margin-left: 6px;
+  vertical-align: middle;
+  padding: 3px 4px;
+  cursor: pointer;
+}
+
+::-webkit-scrollbar { height: 8px; width: 8px; background: #f6f6f6; }
+::-webkit-scrollbar-thumb {background:#ccc; border-radius:6px;}
+
+@media (max-width: 600px) {
+  h1,h2,h3 {font-size:1.1em;}
+  button {font-size:.95em;}
+  .container {padding:13px 1vw;}
+}
+
+/* Modal styles for Create Deck etc. Use .modal-over, .modal-inner for overlays */
+.modal-over {
+  position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(40,50,80,0.13);z-index:50;display:flex;align-items:center;justify-content:center;
+}
+.modal-inner {
+  background:#fff;padding:25px 31px;box-shadow:0 3px 22px rgba(50,70,140,0.14);border-radius:16px;
+}
+
+/* Utility */
+.flex {display:flex;align-items:center;gap:16px}
+.gap-top {margin-top:18px;}
